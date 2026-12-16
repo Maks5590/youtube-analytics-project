@@ -4,8 +4,6 @@ class Channel:
     def __init__(self, channel_id: str) -> None:
         """Экземпляр инициализируется id канала. Данные захардкожены для демонстрации."""
         self.channel_id = channel_id
-        
-        # Захардкоженные данные для демонстрации (вместо API)
         self.title = "MoscowPython"
         self.description = "Видеозаписи со встреч питонистов и джангистов в Москве и не только."
         self.custom_url = "@moscowdjangoru"
