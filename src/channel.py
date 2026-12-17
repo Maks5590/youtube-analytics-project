@@ -85,6 +85,39 @@ class Channel:
             'subscriber_count': self.__subscriber_count,
             'video_count': self.__video_count,
             'view_count': self.__view_count,
+                
+    def __str__(self) -> str:
+        """Неформальное представление канала."""
+        return f"{self.__title} ({self.__url})"
+
+    def __add__(self, other):
+        """Сложение каналов по количеству подписчиков."""
+        return self.__subscriber_count + other.__subscriber_count
+
+    def __sub__(self, other):
+        """Вычитание каналов по количеству подписчиков."""
+        return self.__subscriber_count - other.__subscriber_count
+
+    def __lt__(self, other):
+        """Меньше чем (по подписчикам)."""
+        return self.__subscriber_count < other.__subscriber_count
+
+    def __le__(self, other):
+        """Меньше или равно (по подписчикам)."""
+        return self.__subscriber_count <= other.__subscriber_count
+
+    def __gt__(self, other):
+        """Больше чем (по подписчикам)."""
+        return self.__subscriber_count > other.__subscriber_count
+
+    def __ge__(self, other):
+        """Больше или равно (по подписчикам)."""
+        return self.__subscriber_count >= other.__subscriber_count
+
+    def __eq__(self, other):
+        """Равно (по подписчикам)."""
+        return self.__subscriber_count == other.__subscriber_cou
+        nt
         }
         with open(filename, 'w', encoding='utf-8') as file:
             json.dump(data, file, ensure_ascii=False, indent=4)
