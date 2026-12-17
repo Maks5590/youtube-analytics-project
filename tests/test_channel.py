@@ -47,3 +47,30 @@ def test_to_json():
     assert data['channel_id'] == 'UC-OVMPlMA3-YCIeg4z5z23A'
     assert data['title'] == "MoscowPython"
     os.remove(filename)
+
+def test_str():
+    channel = Channel('UC-OVMPlMA3-YCIeg4z5z23A')
+    assert str(channel) == "MoscowPython (https://www.youtube.com/channel/UC-OVMPlMA3-YCIeg4z5z23A)"
+
+
+def test_add():
+    ch1 = Channel('UC-OVMPlMA3-YCIeg4z5z23A')
+    ch2 = Channel('UCwHL6WHUarjGfUM_586me8w')
+    assert ch1 + ch2 == 100100
+
+
+def test_sub():
+    ch1 = Channel('UC-OVMPlMA3-YCIeg4z5z23A')
+    ch2 = Channel('UCwHL6WHUarjGfUM_586me8w')
+    assert ch1 - ch2 == -48300
+    assert ch2 - ch1 == 48300
+
+
+def test_comparison():
+    ch1 = Channel('UC-OVMPlMA3-YCIeg4z5z23A')
+    ch2 = Channel('UCwHL6WHUarjGfUM_586me8w')
+    assert ch1 < ch2
+    assert ch1 <= ch2
+    assert not ch1 > ch2
+    assert not ch1 >= ch2
+    assert not ch1 == ch2
