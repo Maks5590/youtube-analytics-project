@@ -9,7 +9,7 @@ from src.channel import Channel, MockService
 def test_channel_creation():
     channel = Channel('UC-OVMPlMA3-YCIeg4z5z23A')
     assert channel.channel_id == 'UC-OVMPlMA3-YCIeg4z5z23A'
-    assert channel.title == "MoscowPython"
+    assert channel.title == 'MoscowPython'
     assert channel.subscriber_count == 25900
 
 
@@ -21,7 +21,7 @@ def test_channel_id_read_only():
 
 def test_channel_url():
     channel = Channel('UC-OVMPlMA3-YCIeg4z5z23A')
-    assert channel.url == "https://www.youtube.com/channel/UC-OVMPlMA3-YCIeg4z5z23A"
+    assert channel.url == 'https://www.youtube.com/channel/UC-OVMPlMA3-YCIeg4z5z23A'
 
 
 def test_get_service():
@@ -33,8 +33,8 @@ def test_print_info(capsys):
     channel = Channel('UC-OVMPlMA3-YCIeg4z5z23A')
     channel.print_info()
     captured = capsys.readouterr()
-    assert "MoscowPython" in captured.out
-    assert "25900" in captured.out
+    assert 'MoscowPython' in captured.out
+    assert '25900' in captured.out
 
 
 def test_to_json():
@@ -45,12 +45,13 @@ def test_to_json():
     with open(filename, 'r', encoding='utf-8') as file:
         data = json.load(file)
     assert data['channel_id'] == 'UC-OVMPlMA3-YCIeg4z5z23A'
-    assert data['title'] == "MoscowPython"
+    assert data['title'] == 'MoscowPython'
     os.remove(filename)
+
 
 def test_str():
     channel = Channel('UC-OVMPlMA3-YCIeg4z5z23A')
-    assert str(channel) == "MoscowPython (https://www.youtube.com/channel/UC-OVMPlMA3-YCIeg4z5z23A)"
+    assert str(channel) == 'MoscowPython (https://www.youtube.com/channel/UC-OVMPlMA3-YCIeg4z5z23A)'
 
 
 def test_add():
@@ -69,8 +70,8 @@ def test_sub():
 def test_comparison():
     ch1 = Channel('UC-OVMPlMA3-YCIeg4z5z23A')
     ch2 = Channel('UCwHL6WHUarjGfUM_586me8w')
-    assert ch1 < ch2
-    assert ch1 <= ch2
     assert not ch1 > ch2
     assert not ch1 >= ch2
+    assert ch1 < ch2
+    assert ch1 <= ch2
     assert not ch1 == ch2
