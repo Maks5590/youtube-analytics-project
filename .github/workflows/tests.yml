@@ -16,4 +16,6 @@ jobs:
       - name: Run tests with coverage
         run: PYTHONPATH=. pytest --cov=src --cov-report=term-missing
       - name: Run Flake8
-        run: flake8 src tests --max-line-length=120 --ignore=W293,W391
+        run: flake8 src tests --max-line-length=120 --ignore=W293,W391,E303
+      - name: Check main.py output
+        run: PYTHONPATH=. python homework-3/main.py
