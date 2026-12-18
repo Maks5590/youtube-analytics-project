@@ -19,11 +19,17 @@ class Video:
     def __init__(self, video_id: str) -> None:
         """Initialize with video_id, load data from _DATA."""
         self.__video_id = video_id
-        data = self._DATA.get(video_id, {})
-        self.__title = data.get('title', 'Unknown')
-        self.__url = data.get('url', f'https://www.youtube.com/watch?v={video_id}')
-        self.__view_count = data.get('view_count', 0)
-        self.__like_count = data.get('like_count', 0)
+        try:
+            data = self._DATA[video_id]
+            self.__title = data.get('title')
+            self.__url = data.get('url')
+            self.__view_count = data.get('view_count')
+            self.__like_count = data.get('like_count')
+        except KeyError:
+            self.__title = None
+            self.__url = None
+            self.__view_count = None
+            self.__like_count = None
 
     @property
     def video_id(self) -> str:
