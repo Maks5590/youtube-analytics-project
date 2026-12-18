@@ -57,8 +57,8 @@ class Video:
         return self.__like_count
 
     def __str__(self) -> str:
-        """Informal representation: title."""
-        return self.__title
+        """Informal representation: title (empty string if None)."""
+        return self.__title if self.__title is not None else ''
 
 
 class PLVideo(Video):
