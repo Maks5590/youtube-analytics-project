@@ -11,8 +11,9 @@ def test_video_creation():
 
 def test_video_unknown_id():
     video = Video('unknown-id')
-    assert str(video) == 'Unknown'
-    assert video.view_count == 0
+    assert video.title is None
+    assert video.like_count is None
+    assert str(video) == ''
 
 
 def test_plvideo_creation():
