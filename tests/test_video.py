@@ -26,3 +26,11 @@ def test_plvideo_inherits_video():
     video2 = PLVideo('4fObz_qw9u4', 'PLv_zOGKKxVph_8g2Mqc3LMhj0M_BfasbC')
     assert video2.view_count == 50000
     assert isinstance(video2, Video)
+
+
+def test_video_broken_id():
+    broken_video = Video('broken_video_id')
+    assert broken_video.title is None
+    assert broken_video.like_count is None
+    assert broken_video.view_count is None
+    assert broken_video.url is None
